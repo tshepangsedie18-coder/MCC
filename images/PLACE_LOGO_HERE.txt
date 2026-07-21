@@ -1,0 +1,15 @@
+Place your logo.png file in this folder.
+
+The file must be named exactly:  logo.png
+
+It will automatically appear in:
+  - The navigation bar (top left)
+  - The footer (bottom left)
+
+Recommended logo specs:
+  - Format: PNG with transparent background (preferred)
+  - Height: at least 100px
+  - Width: any (will scale automatically)
+
+If your logo has a white or light background, it will still work
+on the dark navy nav — the site uses mix-blend-mode: screen to help it blend.
