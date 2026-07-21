@@ -1,0 +1,222 @@
+================================================================
+  MPUTI CIVIL AND CONSTRUCTION — WEBSITE SETUP INSTRUCTIONS
+  Complete guide to previewing and deploying your website
+================================================================
+
+WHAT'S IN THIS FOLDER
+-----------------------
+mputi/
+├── index.html              → Main website file (all pages in one)
+├── css/
+│   └── style.css           → All styles (colors, layout, responsive)
+├── js/
+│   └── main.js             → Animations, nav, contact form logic
+├── images/
+│   └── (place logo.png here)
+└── SETUP_INSTRUCTIONS.txt  → This file
+
+
+================================================================
+  STEP 1 — ADD YOUR LOGO
+================================================================
+
+1. Copy your logo.png file into the "images" folder inside mputi/
+   So the path should be:  mputi/images/logo.png
+
+   ✅ The website will automatically display it in the nav bar and footer.
+
+   If you DON'T place a logo, the site will show "MPUTI CC" as text
+   fallback — it won't break anything.
+
+TIP: If your logo has a dark background or is not transparent,
+     it will still work. The site uses mix-blend-mode: screen
+     which helps it blend on the dark navy header.
+
+
+================================================================
+  STEP 2 — PREVIEW LOCALLY IN VS CODE
+================================================================
+
+METHOD A — Live Server (Recommended, zero setup)
+--------------------------------------------------
+1. Open VS Code
+2. Open the "mputi" folder:
+   File → Open Folder → select the "mputi" folder → Open
+
+3. Install the "Live Server" extension if you don't have it:
+   - Click the Extensions icon in the left sidebar (Ctrl+Shift+X)
+   - Search: Live Server
+   - Click Install on the one by Ritwick Dey
+
+4. Right-click index.html in the VS Code file explorer (left panel)
+5. Select "Open with Live Server"
+
+   ✅ Your browser will open at http://127.0.0.1:5500
+   ✅ Every time you save a file, the browser auto-refreshes
+
+
+METHOD B — Open directly in browser (quickest)
+------------------------------------------------
+1. Navigate to your mputi folder in File Explorer / Finder
+2. Double-click index.html
+3. It will open in your default browser
+
+   ⚠ NOTE: Fonts load from Google Fonts — you need an internet
+     connection for them to appear correctly.
+
+
+================================================================
+  STEP 3 — CONTACT FORM SETUP
+================================================================
+
+The contact form currently uses a "mailto:" fallback.
+When someone submits the form, it opens their email client
+pre-filled with all the enquiry details.
+
+   Emails are sent to:  info@mphaleprojects.co.za
+
+This works out of the box without any backend or API keys.
+
+
+--- OPTIONAL: UPGRADE TO EMAILJS (sends email without opening Mail) ---
+
+EmailJS lets the form send directly to your inbox without any server.
+It's free for up to 200 emails/month.
+
+Step 1: Go to https://www.emailjs.com and create a free account
+
+Step 2: Add a new Email Service:
+   - Dashboard → Email Services → Add New Service
+   - Connect your Gmail (info@mphaleprojects.co.za)
+   - Note down your SERVICE_ID
+
+Step 3: Create an Email Template:
+   - Dashboard → Email Templates → Create New Template
+   - Use these variables in your template:
+       {{from_name}}     - sender's name
+       {{from_email}}    - sender's email
+       {{phone}}         - phone number
+       {{service}}       - service requested
+       {{budget}}        - budget range
+       {{description}}   - project description
+   - Set "To Email" as:  info@mphaleprojects.co.za
+   - Note down your TEMPLATE_ID
+
+Step 4: Get your Public Key:
+   - Dashboard → Account → General → Public Key
+
+Step 5: In index.html, add this line just before </body>:
+   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+   <script>emailjs.init('YOUR_PUBLIC_KEY');</script>
+
+Step 6: In js/main.js:
+   - Find "OPTION A" block and DELETE it (the mailto block)
+   - Find "OPTION B" block and UNCOMMENT it (remove the /* and */)
+   - Replace YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, YOUR_PUBLIC_KEY
+     with the values from steps above
+
+
+================================================================
+  STEP 4 — CUSTOMISE CONTENT
+================================================================
+
+ALL EDITABLE CONTENT IS IN: index.html
+
+To change phone number:
+   Search for:  074 887 3948
+   Replace with your number in ALL places it appears
+
+To change email addresses:
+   Search for:  info@mphaleprojects.co.za
+   Search for:  info@mputicc.co.za
+   Replace as needed
+
+To change colors:
+   Open css/style.css
+   Edit the :root block at the top:
+     --navy:   #0A1628   ← main dark background
+     --accent: #C8A84B   ← gold highlights
+     --white:  #FFFFFF
+
+To change company registration number:
+   In index.html, find: Reg. No. [Registration Number]
+   Replace with your actual CK/PTY registration number
+
+To add real project photos (capability section):
+   In css/style.css find .cap-img.roads / .residential etc.
+   Replace the background gradient with:
+     background-image: url('../images/your-photo.jpg');
+     background-size: cover;
+     background-position: center;
+
+
+================================================================
+  STEP 5 — DEPLOYING YOUR WEBSITE LIVE (Optional)
+================================================================
+
+OPTION A — Netlify (Free, easiest)
+------------------------------------
+1. Go to https://netlify.com and create a free account
+2. Drag and drop your entire "mputi" folder into the Netlify dashboard
+3. Your site goes live instantly at a *.netlify.app URL
+4. You can connect a custom domain (e.g. mputicc.co.za) in settings
+
+OPTION B — GitHub Pages (Free)
+--------------------------------
+1. Create a GitHub account at https://github.com
+2. Create a new repository called "mputi-website"
+3. Upload all your files
+4. Go to Settings → Pages → Branch: main → Save
+5. Live at: https://yourusername.github.io/mputi-website
+
+OPTION C — Shared Hosting (e.g. Afrihost, Hetzner SA)
+--------------------------------------------------------
+1. Purchase hosting + domain (e.g. mputicc.co.za)
+2. Use FileZilla (free FTP client) to upload all files
+   to the public_html folder on your server
+3. Site is live at your domain
+
+
+================================================================
+  TROUBLESHOOTING
+================================================================
+
+Q: Fonts look wrong / are system fonts
+A: Make sure you have internet connection. Fonts load from Google.
+
+Q: Logo doesn't appear
+A: Confirm the file is named exactly "logo.png" (lowercase)
+   and placed inside the "images" folder.
+
+Q: Contact form doesn't open my email client
+A: The mailto: method requires a default email client to be
+   set on your computer (Outlook, Mail, Thunderbird etc.)
+   Use EmailJS (Step 3) to avoid this limitation.
+
+Q: WhatsApp button shows wrong number
+A: In index.html search for "wa.me/27748873948"
+   Replace 27748873948 with your number in international format
+   (27 = South Africa country code, then number without leading 0)
+   e.g. 074 887 3948 → 27748873948
+
+Q: Animations don't work
+A: Make sure js/main.js is loading. Open browser DevTools (F12)
+   → Console tab → check for any red errors.
+
+
+================================================================
+  NEED HELP?
+================================================================
+
+All files are clean HTML/CSS/JS — no frameworks, no build tools,
+no npm, no node_modules. What you see is what you get.
+
+The site is CMS-ready: structure is clean and modular.
+Future integration with WordPress or a headless CMS is straightforward.
+
+================================================================
+  MPUTI CIVIL AND CONSTRUCTION (PTY) LTD
+  Johannesburg, Gauteng, South Africa
+  info@mphaleprojects.co.za | info@mputicc.co.za
+  074 887 3948
+================================================================
